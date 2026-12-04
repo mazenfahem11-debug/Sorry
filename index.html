@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>يا سارة ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #fff6f3;
+      --bg-bottom: #fde4ec;
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --accent: #e11d48;
+      --accent-dark: #be123c;
+      --accent-soft: #ffe4e6;
+      --gold: #f59e0b;
+      --text: #2b1922;
+      --muted: #6b4c5a;
+      --shadow: 0 20px 50px rgba(190, 18, 60, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      min-height: 100vh;
+      background: radial-gradient(circle at top right, #fff1f2 0%, var(--bg-top) 38%, var(--bg-bottom) 100%);
+      color: var(--text);
+      overflow-x: hidden;
+      position: relative;
+      padding: 32px 16px 72px;
+    }
+
+    .floating-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -40px;
+      font-size: 20px;
+      opacity: 0.22;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.9);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.28;
+      }
+      85% {
+        opacity: 0.25;
+      }
+      100% {
+        transform: translateY(-112vh) translateX(24px) rotate(18deg) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 28px;
+      animation: fadeDown 0.8s ease both;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      color: var(--accent);
+      border: 1px solid #fecdd3;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(225, 29, 72, 0.08);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: 'Aref Ruqaa', 'Cairo', serif;
+      font-size: clamp(2.2rem, 6vw, 3.4rem);
+      color: var(--accent-dark);
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.75;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* الظرف التفاعلي */
+    .envelope-section {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 28px;
+      padding: 28px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+      text-align: center;
+    }
+
+    .envelope-box {
+      position: relative;
+      width: min(320px, 86vw);
+      height: 190px;
+      margin: 10px auto 22px;
+      cursor: pointer;
+      transition: transform 0.35s ease;
+    }
+
+    .envelope-box:hover:not(.opened) {
+      transform: translateY(-4px) scale(1.015);
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, #fb7185, #e11d48);
+      border-radius: 18px;
+      box-shadow: 0 14px 30px rgba(225, 29, 72, 0.25);
+    }
+
+    .envelope-letter-preview {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      top: 18px;
+      height: 150px;
+      background: #fffdf9;
+      border-radius: 14px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: var(--accent-dark);
+      font-size: 1.15rem;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 2;
+    }
+
+    .envelope-box.opened .envelope-letter-preview {
+      transform: translateY(-42px);
+    }
+
+    .envelope-front {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      overflow: hidden;
+      border-radius: 18px;
+    }
+
+    .envelope-front::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #f43f5e 0%, #be123c 100%);
+      clip-path: polygon(0 0, 52% 56%, 0 100%);
+    }
+
+    .envelope-front::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(225deg, #fb7185 0%, #e11d48 100%);
+      clip-path: polygon(100% 0, 48% 56%, 100% 100%);
+    }
+
+    .envelope-bottom {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, #9f1239 0%, #e11d48 100%);
+      clip-path: polygon(0 100%, 50% 45%, 100% 100%);
+      z-index: 4;
+      pointer-events: none;
+      border-radius: 0 0 18px 18px;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 112px;
+      background: linear-gradient(180deg, #fda4af 0%, #f43f5e 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .envelope-box.opened .envelope-flap {
+      transform: rotateX(175deg);
+      z-index: 1;
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 74px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fde68a, var(--gold));
+      color: #78350f;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.2rem;
+      box-shadow: 0 6px 16px rgba(120, 53, 15, 0.28);
+      z-index: 6;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .envelope-box.opened .wax-seal {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.5);
+    }
+
+    .open-btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #fff;
+      border: none;
+      padding: 13px 28px;
+      border-radius: 999px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(225, 29, 72, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .open-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(225, 29, 72, 0.35);
+    }
+
+    .letter-panel {
+      display: none;
+      margin-top: 24px;
+      text-align: right;
+      background: #fffdfb;
+      border: 1px solid #ffe4e6;
+      border-radius: 22px;
+      padding: 24px 22px;
+      box-shadow: inset 0 0 0 1px rgba(255, 228, 230, 0.6);
+    }
+
+    .letter-panel.show {
+      display: block;
+      animation: revealPanel 0.55s ease both;
+    }
+
+    @keyframes revealPanel {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .letter-line {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+      font-size: 1.06rem;
+      line-height: 1.9;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .letter-line.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .letter-line strong {
+      color: var(--accent-dark);
+    }
+
+    .signature {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px dashed #fecdd3;
+      font-weight: 800;
+      color: var(--accent-dark);
+      font-size: 1.12rem;
+    }
+
+    /* قسم الكروت التفاعلية */
+    .section-title {
+      text-align: center;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--accent-dark);
+      margin-bottom: 6px;
+    }
+
+    .section-hint {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .flip-card {
+      height: 175px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 22px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .flip-card-front {
+      background: linear-gradient(155deg, #ffffff 0%, #fff1f2 100%);
+      border: 1px solid #fecdd3;
+    }
+
+    .card-emoji {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .card-front-text {
+      font-weight: 800;
+      font-size: 1.08rem;
+      color: var(--accent-dark);
+    }
+
+    .flip-card-back {
+      background: linear-gradient(145deg, var(--accent), var(--accent-dark));
+      color: #fff;
+      transform: rotateY(180deg);
+    }
+
+    .card-back-text {
+      font-size: 1.02rem;
+      line-height: 1.75;
+      font-weight: 600;
+    }
+
+    /* سؤال المصالحة */
+    .forgive-box {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 28px;
+      padding: 28px 20px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      position: relative;
+      min-height: 230px;
+    }
+
+    .forgive-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+    }
+
+    .forgive-sub {
+      color: var(--muted);
+      margin-bottom: 22px;
+      font-size: 1rem;
+    }
+
+    .arena {
+      position: relative;
+      min-height: 115px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .yes-btn {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      border: none;
+      padding: 13px 28px;
+      border-radius: 999px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.28);
+      transition: transform 0.2s ease;
+      z-index: 2;
+    }
+
+    .yes-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .no-btn {
+      background: #fff;
+      color: var(--accent-dark);
+      border: 2px solid #fda4af;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.2s ease;
+      z-index: 3;
+    }
+
+    .result-banner {
+      display: none;
+      margin-top: 18px;
+      background: linear-gradient(135deg, #fff1f2, #ffe4e6);
+      border: 1px solid #fda4af;
+      border-radius: 20px;
+      padding: 20px;
+      color: var(--accent-dark);
+      font-weight: 700;
+      font-size: 1.08rem;
+      line-height: 1.85;
+    }
+
+    .result-banner.show {
+      display: block;
+      animation: revealPanel 0.45s ease both;
+    }
+
+    @keyframes fadeDown {
+      from {
+        opacity: 0;
+        transform: translateY(-16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .envelope-section,
+      .forgive-box {
+        padding: 22px 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-layer" id="floatingLayer" aria-hidden="true"></div>
+
+  <main class="container">
+    <header class="hero">
+      <div class="badge">رسالة خاصة جداً لـ سارة ✨</div>
+      <h1>حقك عليا يا سارة ❤️</h1>
+      <p class="subtitle">
+        عملت الصفحة دي مخصوص عشان أقولك إن زعلك يهمني أكتر من أي حاجة، وإن وجودك في حياتي هو أحلى نعمة يا سارة.
+      </p>
+    </header>
+
+    <section class="envelope-section">
+      <div class="envelope-box" id="envelopeBox" onclick="openLetter()">
+        <div class="envelope-back"></div>
+        <div class="envelope-letter-preview">رسالة لـ سارة 💌</div>
+        <div class="envelope-front"></div>
+        <div class="envelope-bottom"></div>
+        <div class="envelope-flap"></div>
+        <div class="wax-seal">س</div>
+      </div>
+
+      <button class="open-btn" id="openBtn" onclick="openLetter()">افتحي الرسالة يا سارة 💌</button>
+
+      <div class="letter-panel" id="letterPanel">
+        <p class="letter-line">حبيبتي <strong>سارة</strong>، أنا آسف بجد من قلبي على أي كلمة أو تصرف خلّاكِ تضايقي أو تحسي إني قصّرت في حقك.</p>
+        <p class="letter-line">والله ما كان قصدي أزعّلك أبداً يا <strong>سارة</strong>، لأن ضحكتك عندي بالدنيا كلها ومش بيهون عليا أشوفك متضايقة بسببي.</p>
+        <p class="letter-line">مفيش حاجة تستاهل نزعل من بعض عشانها، وأنا بتعلم من كل لحظة عشان أكون أحسن ليكِ ومعاكِ دايماً يا <strong>سارة</strong>.</p>
+        <p class="letter-line">خدي وقتك براحتك، بس خليكِ عارفة إنك دايماً الأولى في قلبي وفي بالي مهما حصل.</p>
+        <div class="signature">بحبك أوي يا سارة، ومش هسيبك زعلانة ❤️</div>
+      </div>
+    </section>
+
+    <h2 class="section-title">ليه بحبك يا سارة؟ 💕</h2>
+    <p class="section-hint">دوسي على كل كارت عشان تشوفي السبب</p>
+
+    <section class="cards-grid">
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <div class="card-emoji">🌸</div>
+            <div class="card-front-text">الكارت الأول لـ سارة</div>
+          </div>
+          <div class="flip-card-back">
+            <div class="card-back-text">عشان قلبك الطيب ووجودك اللي بيحوّل أي يوم عادي ليوم حلو يا سارة.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <div class="card-emoji">✨</div>
+            <div class="card-front-text">الكارت التاني لـ سارة</div>
+          </div>
+          <div class="flip-card-back">
+            <div class="card-back-text">عشان ضحكتك اللي بتريحني من أول ثانية وبتنسيّني أي تعب يا سارة.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <div class="card-emoji">🤍</div>
+            <div class="card-front-text">الكارت التالت لـ سارة</div>
+          </div>
+          <div class="flip-card-back">
+            <div class="card-back-text">عشان تفاصليك وحنيتك اللي مفيش زيهم، وعشان إنتِ سارة وبس.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <div class="card-emoji">🫶</div>
+            <div class="card-front-text">الكارت الرابع لـ سارة</div>
+          </div>
+          <div class="flip-card-back">
+            <div class="card-back-text">عشان نفسي أكمل معاكي كل خطوة وأفرحك دايماً يا أحلى سارة.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="forgive-box" id="forgiveBox">
+      <h2 class="forgive-title">مسامحاني يا سارة؟ 🥺</h2>
+      <p class="forgive-sub">قوليلي الحقيقة يا سارة من قلبك</p>
+
+      <div class="arena" id="arena">
+        <button class="yes-btn" onclick="forgiveYes()">أكيد مسامحاك ❤️</button>
+        <button class="no-btn" id="noBtn" onmouseenter="dodgeNo()" ontouchstart="dodgeNo()" onclick="dodgeNo()">لسه زعلانة شوية</button>
+      </div>
+
+      <div class="result-banner" id="resultBanner">
+        يا أحلى حاجة حصلتلي يا <strong>سارة</strong>! ❤️✨<br />
+        أوعدك أفضل دايماً أحافظ على زعلك وضحكتك، وبحبك يا سارة أكتر من أي كلام.
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const floatingLayer = document.getElementById('floatingLayer');
+    const symbols = ['❤️', '💖', '🌸', '✨', '💕'];
+    for (let i = 0; i < 18; i++) {
+      const el = document.createElement('span');
+      el.className = 'floating-heart';
+      el.textContent = symbols[i % symbols.length];
+      el.style.left = Math.random() * 100 + '%';
+      el.style.animationDuration = (8 + Math.random() * 7) + 's';
+      el.style.animationDelay = (Math.random() * 8) + 's';
+      el.style.fontSize = (16 + Math.random() * 14) + 'px';
+      floatingLayer.appendChild(el);
+    }
+
+    let letterOpened = false;
+    function openLetter() {
+      const box = document.getElementById('envelopeBox');
+      const panel = document.getElementById('letterPanel');
+      const btn = document.getElementById('openBtn');
+
+      box.classList.add('opened');
+      panel.classList.add('show');
+      btn.textContent = 'الرسالة مفتوحة لـ سارة ❤️';
+
+      if (!letterOpened) {
+        letterOpened = true;
+        const lines = panel.querySelectorAll('.letter-line');
+        lines.forEach((line, idx) => {
+          setTimeout(() => {
+            line.classList.add('visible');
+          }, 220 + idx * 380);
+        });
+      }
+    }
+
+    const noPhrases = [
+      'بجد زعلانة يا سارة؟ 🥺',
+      'طب بصي على الزرار الأخضر يا سارة',
+      'مش هسيبك زعلانة كده يا سارة 💕',
+      'طب هاتي حضن وصالحيني يا سارة ❤️',
+      'خلاص بقى يا أحلى سارة 😊'
+    ];
+    let dodgeCount = 0;
+
+    function dodgeNo() {
+      const box = document.getElementById('forgiveBox');
+      const btn = document.getElementById('noBtn');
+      const boxRect = box.getBoundingClientRect();
+      const btnRect = btn.getBoundingClientRect();
+
+      const maxX = Math.max(10, boxRect.width - btnRect.width - 24);
+      const maxY = Math.max(10, boxRect.height - btnRect.height - 24);
+
+      const randomX = Math.floor(Math.random() * maxX) - maxX / 2;
+      const randomY = Math.floor(Math.random() * Math.min(maxY, 90)) - 20;
+
+      btn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+      btn.textContent = noPhrases[dodgeCount % noPhrases.length];
+      dodgeCount++;
+    }
+
+    function forgiveYes() {
+      document.getElementById('resultBanner').classList.add('show');
+      document.getElementById('noBtn').style.display = 'none';
+      for (let i = 0; i < 26; i++) {
+        const burst = document.createElement('span');
+        burst.className = 'floating-heart';
+        burst.textContent = i % 2 === 0 ? '❤️' : '💖';
+        burst.style.left = (15 + Math.random() * 70) + '%';
+        burst.style.bottom = '10px';
+        burst.style.opacity = '0.9';
+        burst.style.fontSize = (20 + Math.random() * 14) + 'px';
+        burst.style.animationDuration = (2.2 + Math.random() * 1.8) + 's';
+        burst.style.animationDelay = (Math.random() * 0.4) + 's';
+        floatingLayer.appendChild(burst);
+        setTimeout(() => burst.remove(), 4200);
+      }
+    }
+  </script>
+</body>
+</html>
