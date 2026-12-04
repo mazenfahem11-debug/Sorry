@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title سارة.. أغلى حاجة في حياتي ل❤️ا</title>
+    <!-- استدعاء خطوط عربية جميلة من جوجل (Cairo & Amiri) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- استدعاء Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- مكتبة Lucide للأيقونات -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- مكتبة Canvas Confetti للاحتفال -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* إعدادات الخطوط والألوان الأساسية */
+        :root {
+            --primary-rose: #e11d48;
+            --soft-pink: #ffe4e6;
+            --warm-cream: #fffbf7;
+            --deep-plum: #4c0519;
+            --gold-accent: #d97706;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #fff5f6 0%, #ffe4e8 50%, #fdf2f8 100%);
+            color: #4c0519;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .font-amiri {
+            font-family: 'Amiri', serif;
+        }
+
+        /* تأثير الزجاج الشفاف (Glassmorphism) */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 15px 35px -5px rgba(225, 29, 72, 0.12), 0 8px 15px -6px rgba(225, 29, 72, 0.08);
+        }
+
+        /* حركة القلوب الطائرة في الخلفية */
+        .floating-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-item {
+            position: absolute;
+            bottom: -50px;
+            opacity: 0;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.65;
+            }
+            85% {
+                opacity: 0.55;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* حركة نبض القلب */
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.18); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.12); }
+        }
+
+        .animate-heartbeat {
+            animation: heartbeat 2s infinite ease-in-out;
+        }
+
+        /* حركة الظهور التدريجي عند التمرير */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* تنسيق الظرف التفاعلي */
+        .envelope-wrapper {
+            perspective: 1000px;
+            transition: transform 0.4s ease;
+        }
+
+        .envelope-wrapper:hover {
+            transform: translateY(-5px);
+        }
+
+        .letter-content {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 1.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease, padding 0.6s ease;
+        }
+
+        .letter-content.open {
+            max-height: 1600px;
+            opacity: 1;
+        }
+
+        /* تأثير الكروت القابلة للقلب (Flip Cards) */
+        .flip-card {
+            perspective: 1000px;
+            height: 190px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+        }
+
+        .flip-card-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+            color: white;
+        }
+
+        /* زر السماح المتوهج */
+        .glow-btn {
+            box-shadow: 0 0 25px rgba(225, 29, 72, 0.45);
+            transition: all 0.3s ease;
+        }
+
+        .glow-btn:hover {
+            box-shadow: 0 0 38px rgba(225, 29, 72, 0.75);
+            transform: scale(1.05);
+        }
+
+        /* انتقال سلس للزر الهارب */
+        #runawayBtn {
+            transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+    </style>
+</head>
+<body class="min-h-screen relative selection:bg-rose-200 selection:text-rose-900">
+
+    <!-- خلفية القلوب والبتلات المتحركة -->
+    <div id="floatingBg" class="floating-bg"></div>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-16 space-y-16 sm:space-y-24">
+
+        <!-- 1. القسم الترحيبي (Hero Section) -->
+        <header class="text-center space-y-6 pt-4 sm:pt-8 reveal active">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-100/80 border border-rose-200 text-rose-700 text-sm font-semibold shadow-sm">
+                <span class="animate-pulse">✨</span>
+                <span>معمول مخصوص علشانك</span>
+                <span class="animate-pulse">✨</span>
+            </div>
+
+            <div class="relative inline-block">
+                <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-rose-950 leading-tight">
+                    إلى <span class="text-transparent bg-clip-text bg-gradient-to-l from-rose-600 via-pink-600 to-amber-600">سارة</span>..
+                    <br>
+                    <span class="text-2xl sm:text-4xl font-bold text-rose-800 mt-2 block">أغلى وأجمل حاجة في حياتي ❤️</span>
+                </h1>
+            </div>
+
+            <p class="max-w-xl mx-auto text-base sm:text-lg text-rose-900/80 leading-relaxed font-medium">
+                الموقع ده عملته من قلبي ليكي يا <strong class="text-rose-700">سارة</strong>، علشان أقولك قد إيه إنتي غالية عندي، وقد إيه وجودك في حياتي هو أحلى نعمة ربنا رزقني بيها.
+            </p>
+
+            <!-- قلب نابض تفاعلي -->
+            <div class="pt-2 flex flex-col items-center">
+                <button onclick="burstSmallHearts(event)" aria-label="اضغطي هنا يا سارة" class="group relative p-5 rounded-full bg-gradient-to-tr from-rose-500 to-pink-500 text-white shadow-xl shadow-rose-500/30 hover:scale-110 active:scale-95 transition-all duration-300 cursor-pointer">
+                    <svg class="w-10 h-10 animate-heartbeat fill-current" viewBox="0 0 24 24">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                </button>
+                <span class="text-xs text-rose-600/80 mt-2.5 font-semibold">دوسي على القلب ده يا سارة 👆</span>
+            </div>
+        </header>
+
+        <!-- 2. قسم الظرف ورسالة الاعتذار (Interactive Apology Letter) -->
+        <section class="reveal">
+            <div class="glass-card rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden">
+                <!-- زخرفة خفيفة في الزوايا -->
+                <div class="absolute -top-10 -right-10 w-32 h-32 bg-rose-200/40 rounded-full blur-2xl pointer-events-none"></div>
+                <div class="absolute -bottom-10 -left-10 w-32 h-32 bg-amber-200/40 rounded-full blur-2xl pointer-events-none"></div>
+
+                <!-- حالة الظرف المغلق -->
+                <div id="envelopeClosed" class="envelope-wrapper py-4 space-y-5">
+                    <div class="w-20 h-20 mx-auto bg-gradient-to-br from-rose-100 to-pink-200 rounded-2xl flex items-center justify-center shadow-inner border border-rose-200">
+                        <i data-lucide="mail-heart" class="w-10 h-10 text-rose-600"></i>
+                    </div>
+                    <div class="space-y-2">
+                        <h2 class="text-2xl sm:text-3xl font-bold text-rose-950">عندي ليكي كلام من قلبي يا سارة</h2>
+                        <p class="text-rose-800/80 text-sm sm:text-base">رسالة صغيرة بس فيها كل اللي جوايا ليكي..</p>
+                    </div>
+                    <button id="openLetterBtn" onclick="openApologyLetter()" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl bg-gradient-to-l from-rose-600 to-pink-600 text-white font-bold text-base sm:text-lg shadow-lg shadow-rose-500/30 hover:shadow-rose-500/50 hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer">
+                        <span>افتحي الرسالة يا سارة</span>
+                        <i data-lucide="sparkles" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <!-- محتوى الرسالة بعد الفتح -->
+                <div id="letterContent" class="letter-content text-right">
+                    <div class="border-b border-rose-200/80 pb-4 mb-6 flex items-center justify-between">
+                        <div class="flex items-center gap-2 text-rose-700 font-bold">
+                            <i data-lucide="heart" class="w-5 h-5 fill-rose-600 text-rose-600"></i>
+                            <span>رسالة اعتذار وحب لـ سارة</span>
+                        </div>
+                        <span class="text-xs bg-rose-100 text-rose-700 px-3 py-1 rounded-full font-semibold">من القلب للقلب</span>
+                    </div>
+
+                    <div id="letterTextContainer" class="space-y-4 text-rose-950/90 text-base sm:text-lg leading-loose font-medium">
+                        <p class="font-amiri text-2xl sm:text-3xl text-rose-700 font-bold">
+                            حبيبتي الغالية سارة..
+                        </p>
+                        <p class="letter-paragraph opacity-0 transition-opacity duration-700">
+                            أنا بكتبلك الكلام ده وأنا عارف إن مفيش حاجة في الدنيا تستاهل إنك تزعلي أو تتضايقي لحظة واحدة بسببي. حقك عليا يا <span class="text-rose-600 font-bold">سارة</span> من قلبي على أي كلمة طلعت مني من غير قصد، أو أي تصرف ضايقك أو خلاكي تنامي وإنتي شايلة في قلبك.
+                        </p>
+                        <p class="letter-paragraph opacity-0 transition-opacity duration-700">
+                            والله يا <span class="text-rose-600 font-bold">سارة</span> زعلك ده بيكسرني وبيخلي يومي كله ملهوش طعم ولا لون. إنتي مش بس حبيبتي، إنتي صاحبتي، وسندي، والضحكة الحلوة اللي بتهون عليا أي تعب في الدنيا.
+                        </p>
+                        <p class="letter-paragraph opacity-0 transition-opacity duration-700">
+                            بوعدك إني دايماً هحاول أكون أحسن علشانك، وأفهمك أكتر، وماخليش أي حاجة تيجي بينا أو تعكر صفو حبنا. وجودك جنبي يا <span class="text-rose-600 font-bold">سارة</span> بالدنيا وما فيها، وضحكتك عندي أغلى من كنوز الأرض كلها.
+                        </p>
+                        <p class="letter-paragraph opacity-0 transition-opacity duration-700 font-bold text-rose-800 pt-2">
+                            بحبك أوي يا سارة.. ومقدرش أعيش من غيرك ولا أستحمل أشوفك زعلانة أبداً ❤️
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. قسم كروت تفاعلية: ليه بحبك يا سارة؟ -->
+        <section class="space-y-8 reveal">
+            <div class="text-center space-y-2">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-rose-950">ليه بحبك يا سارة؟ 🌹</h2>
+                <p class="text-rose-800/80 text-sm sm:text-base">دوسي على كل كارت علشان تشوفي مكتوب إيه جواه</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <!-- كارت 1 -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass-card border-2 border-rose-100">
+                            <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mb-3">
+                                <i data-lucide="smile" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-rose-950">ضحكتك يا سارة</h3>
+                            <span class="text-xs text-rose-500 mt-2 font-semibold">اضغطي هنا ↻</span>
+                        </div>
+                        <div class="flip-card-back shadow-lg">
+                            <p class="text-base sm:text-lg font-bold leading-relaxed">
+                                ضحكتك يا سارة بتنسيني أي هم أو تعب، وبتخلي الدنيا كلها منورة في عيني ✨
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- كارت 2 -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass-card border-2 border-rose-100">
+                            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mb-3">
+                                <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-rose-950">حنيتك وقلبك الطيب</h3>
+                            <span class="text-xs text-rose-500 mt-2 font-semibold">اضغطي هنا ↻</span>
+                        </div>
+                        <div class="flip-card-back shadow-lg">
+                            <p class="text-base sm:text-lg font-bold leading-relaxed">
+                                قلبك أبيض وحنين أوي يا سارة، ومفيش حد في الدنيا بيخاف عليا وبيحبني زيك 🤍
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- كارت 3 -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass-card border-2 border-rose-100">
+                            <div class="w-12 h-12 rounded-2xl bg-pink-100 text-pink-600 flex items-center justify-center mb-3">
+                                <i data-lucide="sun" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-rose-950">وجودك في حياتي</h3>
+                            <span class="text-xs text-rose-500 mt-2 font-semibold">اضغطي هنا ↻</span>
+                        </div>
+                        <div class="flip-card-back shadow-lg">
+                            <p class="text-base sm:text-lg font-bold leading-relaxed">
+                                إنتي الأمان والراحة يا سارة.. لما بكون معاكي بحس إني ملكت الدنيا كلها 🌍❤️
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- كارت 4 -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass-card border-2 border-rose-100">
+                            <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center mb-3">
+                                <i data-lucide="crown" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-rose-950">إنك إنتي.. سارة</h3>
+                            <span class="text-xs text-rose-500 mt-2 font-semibold">اضغطي هنا ↻</span>
+                        </div>
+                        <div class="flip-card-back shadow-lg">
+                            <p class="text-base sm:text-lg font-bold leading-relaxed">
+                                بحب كل تفاصيلك، كلامك، دلعك، وحتى زعلك.. بس بشرط تصالحيني بسرعة يا سارة 😘
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. قسم السؤال الحاسم (مسامحاني يا سارة؟) -->
+        <section class="reveal pb-12">
+            <div id="forgivenessBox" class="glass-card rounded-3xl p-8 sm:p-12 text-center space-y-8 border-2 border-rose-200/70 relative overflow-hidden">
+                <div class="space-y-3">
+                    <span class="inline-block text-4xl sm:text-5xl animate-bounce">🥺🌹</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-rose-950">
+                        ها بقى.. مسامحاني يا سارة؟
+                    </h2>
+                    <p id="subPromptText" class="text-rose-800/80 text-base sm:text-lg font-medium">
+                        قوليلي إن قلبك الأبيض صافي ومش زعلان مني..
+                    </p>
+                </div>
+
+                <!-- أزرار التفاعل -->
+                <div id="buttonsArea" class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 min-h-[120px] relative">
+                    <!-- زر الموافقة الكبير -->
+                    <button id="forgiveBtn" onclick="celebrateForgiveness()" class="glow-btn px-8 py-4 rounded-2xl bg-gradient-to-l from-rose-600 via-pink-600 to-rose-500 text-white font-extrabold text-lg sm:text-xl flex items-center gap-2 cursor-pointer z-10">
+                        <span>أكيد مسامحاك ❤️</span>
+                    </button>
+
+                    <!-- الزر الهارب اللطيف -->
+                    <button id="runawayBtn" onmouseover="dodgeButton()" onclick="dodgeButton()" class="px-6 py-3 rounded-2xl bg-white/90 border border-rose-200 text-rose-700 font-bold text-sm sm:text-base shadow-sm hover:bg-rose-50 cursor-pointer">
+                        لسه زعلانة شوية 😒
+                    </button>
+                </div>
+
+                <!-- رسالة الاحتفال (تظهر بعد الضغط على مسامحاك) -->
+                <div id="celebrationMessage" class="hidden space-y-5 py-4 animate-fade-in">
+                    <div class="w-20 h-20 mx-auto bg-rose-100 rounded-full flex items-center justify-center text-4xl shadow-md animate-heartbeat">
+                        💖
+                    </div>
+                    <h3 class="text-2xl sm:text-4xl font-extrabold text-rose-700">
+                        كنت عارف إن قلبك أبيض يا سارة! 🎉
+                    </h3>
+                    <p class="text-base sm:text-lg text-rose-950/90 max-w-lg mx-auto leading-relaxed font-semibold">
+                        ربنا يخليكي ليا وما يحرمنيش منك أبداً يا <span class="text-rose-600 underline decoration-rose-300 decoration-2">سارة</span>. أوعدك إني هعوضك وأفرحك دايماً، وبحبك أكتر من أي حاجة في الدنيا دي كلها! ❤️✨
+                    </p>
+                    <button onclick="fireConfetti()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-rose-100 text-rose-700 font-bold text-sm hover:bg-rose-200 transition cursor-pointer">
+                        <span>احتفلي كمان يا سارة</span>
+                        <span>🎊</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- تذييل بسيط -->
+        <footer class="text-center text-rose-800/60 text-sm pb-6 font-medium">
+            صُنع بكل حب علشان عيون <span class="text-rose-700 font-bold">سارة</span> ❤️
+        </footer>
+
+    </main>
+
+    <script>
+        // تفعيل أيقونات Lucide
+        lucide.createIcons();
+
+        // 1. إنشاء قلوب وبتلات طائرة في الخلفية
+        function createFloatingElements() {
+            const container = document.getElementById('floatingBg');
+            const symbols = ['❤️', '💖', '🌸', '✨', '💕', '🌹'];
+            const count = 22;
+
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('div');
+                el.className = 'floating-item select-none';
+                el.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                
+                const leftPos = Math.random() * 100;
+                const duration = 10 + Math.random() * 14;
+                const delay = Math.random() * 12;
+                const fontSize = 14 + Math.random() * 18;
+
+                el.style.left = `${leftPos}%`;
+                el.style.animationDuration = `${duration}s`;
+                el.style.animationDelay = `${delay}s`;
+                el.style.fontSize = `${fontSize}px`;
+
+                container.appendChild(el);
+            }
+        }
+
+        // 2. تأثير ظهور العناصر عند التمرير (Scroll Reveal)
+        function handleScrollReveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            const windowHeight = window.innerHeight;
+
+            reveals.forEach(el => {
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 70) {
+                    el.classList.add('active');
+                }
+            });
+        }
+
+        // 3. فتح رسالة الاعتذار وإظهار الفقرات بالتدريج
+        function openApologyLetter() {
+            const closedBox = document.getElementById('envelopeClosed');
+            const letterContent = document.getElementById('letterContent');
+            const paragraphs = document.querySelectorAll('.letter-paragraph');
+
+            closedBox.style.display = 'none';
+            letterContent.classList.add('open');
+
+            // إطلاق قلوب صغيرة احتفالاً بفتح الرسالة
+            fireConfetti();
+
+            // إظهار الفقرات واحدة تلو الأخرى بنعومة
+            paragraphs.forEach((p, index) => {
+                setTimeout(() => {
+                    p.classList.remove('opacity-0');
+                }, 400 + (index * 650));
+            });
+        }
+
+        // 4. حركة الزر الهارب اللطيف (لسه زعلانة)
+        const funnyMessages = [
+            "طب فكري تاني يا سارة 🥺",
+            "مش هينفع تدوسي هنا 😂",
+            "قلبي ميستحملش زعلك يا سارة 💔",
+            "طب علشان خاطري أنا ❤️",
+            "الزرار ده بايظ دوسي على التاني 😜",
+            "يا سارة ده أنا بحبك أوي 🥰",
+            "خلاص بقى اضحكي يا سارة 🌹"
+        ];
+        let dodgeCount = 0;
+
+        function dodgeButton() {
+            const btn = document.getElementById('runawayBtn');
+            const forgiveBtn = document.getElementById('forgiveBtn');
+            const subText = document.getElementById('subPromptText');
+
+            // تغيير النص لعبارة مصرية لطيفة باسم سارة
+            btn.innerText = funnyMessages[dodgeCount % funnyMessages.length];
+            dodgeCount++;
+
+            // تكبير زر "أكيد مسامحاك" تدريجياً لإغرائها بالضغط عليه
+            const currentScale = Math.min(1 + (dodgeCount * 0.08), 1.45);
+            forgiveBtn.style.transform = `scale(${currentScale})`;
+
+            // تحريك الزر الهارب لمكان عشوائي داخل حدود آمنة
+            const maxX = window.innerWidth < 640 ? 90 : 180;
+            const maxY = 55;
+            const randomX = (Math.random() - 0.5) * 2 * maxX;
+            const randomY = (Math.random() - 0.5) * 2 * maxY;
+
+            btn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+            subText.innerText = "مفيش اختيار غير إنك تسامحيني يا ست البنات 😉❤️";
+        }
+
+        // 5. الاحتفال عند الضغط على "أكيد مسامحاك"
+        function celebrateForgiveness() {
+            const buttonsArea = document.getElementById('buttonsArea');
+            const subPromptText = document.getElementById('subPromptText');
+            const celebrationMessage = document.getElementById('celebrationMessage');
+
+            buttonsArea.style.display = 'none';
+            subPromptText.style.display = 'none';
+            celebrationMessage.classList.remove('hidden');
+
+            // إطلاق احتفال مكثف بالقلوب والألوان
+            fireConfetti();
+            setTimeout(fireConfetti, 600);
+            setTimeout(fireConfetti, 1200);
+        }
+
+        // دالة إطلاق الكونفيتي بألوان رومانسية
+        function fireConfetti() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 75,
+                    spread: 80,
+                    origin: { y: 0.65 },
+                    colors: ['#e11d48', '#fb7185', '#f43f5e', '#fbbf24', '#ffffff']
+                });
+            }
+        }
+
+        // قلوب صغيرة عند الضغط على القلب الرئيسي
+        function burstSmallHearts(e) {
+            const rect = e.currentTarget.getBoundingClientRect();
+            const x = (rect.left + rect.width / 2) / window.innerWidth;
+            const y = (rect.top + rect.height / 2) / window.innerHeight;
+
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 30,
+                    spread: 60,
+                    origin: { x, y },
+                    colors: ['#e11d48', '#ff4d6d', '#ffb3c1']
+                });
+            }
+        }
+
+        // تشغيل الدوال عند تحميل الصفحة
+        window.addEventListener('load', () => {
+            createFloatingElements();
+            handleScrollReveal();
+        });
+
+        window.addEventListener('scroll', handleScrollReveal);
+    </script>
+</body>
+</html>
